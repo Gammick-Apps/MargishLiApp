@@ -9,11 +9,11 @@
 </head>
 
 <body onload="onLoad()">
-    <div class="login-box" id="login-box">
+    <!-- <div class="login-box" id="login-box">
         <div id="error-msg" class="error" style="display:none;"></div>
         <input type="password" id="password-input" placeholder="הכנס סיסמה" autocomplete="off" />
         <button onclick="checkPassword()">כניסה</button>
-    </div>
+    </div> -->
     <script>
         const PASSWORD = '0583259272';
         const PASSWORD_EXPIRED = '0548562337'; // סיסמה מיוחדת להמשך אחרי פג תוקף
@@ -23,22 +23,22 @@
 
         function onLoad() {
             // בדוק אם יש תאריך הפעלה
-            const firstRun = localStorage.getItem(STORAGE_KEY);
-            const errorMsg = document.getElementById('error-msg');
+            // const firstRun = localStorage.getItem(STORAGE_KEY);
+            // const errorMsg = document.getElementById('error-msg');
 
-            if (firstRun) {
-                const firstDate = new Date(firstRun);
-                const now = new Date();
-                const diff = (now - firstDate) / (1000 * 60 * 60 * 24);
-                if (diff >= EXPIRE_DAYS) {
-                    errorMsg.innerText = 'פג תוקף המשחק, נא להכניס סיסמה ';
-                    errorMsg.style.display = 'block';
-                    expiredMode = true;
-                    return;
-                } else {
+            // if (firstRun) {
+            //     const firstDate = new Date(firstRun);
+            //     const now = new Date();
+            //     const diff = (now - firstDate) / (1000 * 60 * 60 * 24);
+            //     if (diff >= EXPIRE_DAYS) {
+            //         errorMsg.innerText = 'פג תוקף המשחק, נא להכניס סיסמה ';
+            //         errorMsg.style.display = 'block';
+            //         expiredMode = true;
+            //         return;
+            //     } else {
                     login("../game/user");
-                }
-            }
+                // }
+            // }
         }
 
         function checkPassword() {
